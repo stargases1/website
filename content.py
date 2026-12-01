@@ -24,14 +24,13 @@ BUSINESS = {
     "service_area": "Kota city and nearby industrial areas",          # CONFIRM
 }
 
-# Each gas: "specs" is a list of (label, [values]). The "Purity" value is shown large.
+# Each gas: "specs" is a list of (label, [values]).
 PRODUCTS = [
     {
         "id": "oxygen",
         "name": "Oxygen",
         "summary": "Industrial oxygen for gas cutting, welding and brazing.",
         "specs": [
-            ("Purity", ["99.97%"]),
             ("Cylinder size", ["7 m³ (47 L) cylinder"]),               # CONFIRM
         ],
         "uses": ["Gas cutting of steel", "Oxy-fuel welding and brazing", "Metal fabrication shops"],
@@ -41,7 +40,6 @@ PRODUCTS = [
         "name": "Carbon dioxide",
         "summary": "CO₂ for MIG welding, beverages and fire extinguisher refilling.",
         "specs": [
-            ("Purity", ["99.9%"]),                                     # CONFIRM
             ("Cylinder size", ["30 kg cylinder"]),                     # CONFIRM
         ],
         "uses": ["MIG / CO₂ welding", "Soda and beverage dispensing", "Fire extinguisher refilling"],
@@ -51,7 +49,6 @@ PRODUCTS = [
         "name": "Nitrogen",
         "summary": "Inert nitrogen, as compressed gas or liquid, for purging, testing and cooling.",
         "specs": [
-            ("Purity", ["99.99%"]),                                    # CONFIRM
             ("Available as", ["Gas: 7 m³ (47 L) cylinder", "Liquid nitrogen"]),  # CONFIRM
         ],
         "uses": ["Pipeline purging and pressure testing", "Food packaging", "Liquid nitrogen for cooling and freezing"],
@@ -77,13 +74,41 @@ PRODUCTS = [
         "uses": ["Oxy-acetylene gas cutting", "Gas welding and brazing", "Heating and flame work"],
     },
     {
+        "id": "bmcg",
+        "name": "Commercial BMCG",
+        "short_name": "BMCG",
+        "summary": "Bharat Metal Cutting Gas: an LPG-based fuel gas for cutting and brazing, used in place of acetylene.",
+        "specs": [
+            ("Supplied in", ["BMCG cylinders"]),                       # CONFIRM sizes
+        ],
+        "uses": ["Oxy-fuel cutting of steel", "Brazing", "Heating and flame work"],
+    },
+    {
         "id": "gas-mixtures",
         "name": "Gas mixtures",
         "summary": "Shielding gas mixtures for cleaner, more consistent welds.",
         "specs": [
-            ("Mixtures", ["Argon + CO₂", "Argon + O₂ + CO₂", "Other blends on request"]),
+            ("Mixtures", ["Argon + CO₂", "Other blends on request"]),
         ],
         "uses": ["MIG welding of mild steel", "Stainless steel welding", "Mixtures made to your requirement"],
+    },
+    {
+        "id": "nitrous-oxide",
+        "name": "Nitrous oxide",
+        "summary": "Nitrous oxide (N₂O) for medical, food and laboratory use.",
+        "specs": [
+            ("Supplied in", ["Nitrous oxide cylinders"]),              # CONFIRM sizes
+        ],
+        "uses": ["Anaesthesia in hospitals and dental clinics", "Whipped cream and food aerosols", "Laboratory and analytical use"],
+    },
+    {
+        "id": "medical-gas",
+        "name": "Medical gas",
+        "summary": "Medical gas cylinders for hospitals, nursing homes and clinics.",
+        "specs": [
+            ("Supplied in", ["Medical gas cylinders"]),                # CONFIRM gases and sizes
+        ],
+        "uses": ["Hospitals and nursing homes", "Clinics and diagnostic centres", "Ambulance and emergency use"],
     },
 ]
 
