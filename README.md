@@ -28,7 +28,10 @@ It appears behind the hero text automatically; without it the hero is plain navy
 ## Project layout
 
 ```
-app.py              Flask app (page template, WhatsApp links, map link)
+app.py              Flask app (page templates, WhatsApp links, map link)
+cylinders.py        Track License data rules (shared by the build and the admin service)
+data/cylinders.json Track License data: gases, serial ranges, single serials, license images
+admin/              Admin service (login, save data, upload licenses) — runs on Render
 build.py            Renders the site to static HTML in build/
 content.py          All website content — edit this
 templates/index.html  The page
@@ -61,3 +64,42 @@ requirements.txt    Python packages
    - root `@` → **A** record → `216.24.57.1`
    - delete any **AAAA** records and turn off GoDaddy domain forwarding
 3. Wait for DNS to update (minutes to a few hours). Render issues the HTTPS certificate automatically.
+
+## Admin page (/admin)
+
+`https://starindustrialgases.in/admin` lets one admin edit the Track License data: gases,
+serial-number ranges, single serial numbers and license images.
+
+How it works: the page sends the login and edits to the **admin service** (a free Render Web
+Service from this same repo, folder `admin/`). The service saves the change as a commit to
+`data/cylinders.json` (and license images to `static/img/licenses/`) on GitHub; the website then
+rebuilds and Track License shows the change in about 2 minutes. Every edit stays in the GitHub
+history, so any change can be undone.
+
+Rules for the data (checked before anything is saved):
+- Ranges can't overlap, even between different gases.
+- A single serial number counts for its gas even inside another gas's range.
+- The same single number can't belong to two gases.
+
+### One-time setup
+
+1. **GitHub token** — github.com → Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token.
+   Repository access: *Only select repositories* → `stargases1/website`.
+   Permissions → Repository permissions → **Contents: Read and write**. Copy the token.
+2. **Render** → New → Web Service → `stargases1/website`:
+   - Name: `star-industrial-gases-admin` · Language: Python 3 · Branch: `main` · Instance: Free
+   - Build command: `pip install -r admin/requirements.txt`
+   - Start command: `gunicorn admin.server:app`
+   - Environment variables: `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `SECRET_KEY` (long random text),
+     `GITHUB_TOKEN` (from step 1)
+   - Advanced: Health check path `/healthz`; Build filters → included paths `admin/**` and `cylinders.py`
+3. If Render gives the service a different address than
+   `https://star-industrial-gases-admin.onrender.com`, put the real one in `ADMIN_API_URL` in `content.py`.
+
+On the free plan the admin service sleeps when idle, so the first sign-in after a while can take
+up to a minute. The public website is not affected.
+
+To change the password: Render → admin service → Environment → `ADMIN_PASSWORD`.
+The GitHub token expires on the date you chose; make a new one and update `GITHUB_TOKEN` before then.
+

@@ -6,6 +6,8 @@ The page is a Flask/Jinja template filled from content.py.
 """
 
 import hashlib
+import json
+import os
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
@@ -14,6 +16,7 @@ from flask import Flask, Response, redirect, render_template, url_for
 from markupsafe import Markup, escape
 
 import content
+import cylinders
 
 app = Flask(__name__)
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 60 * 60 * 24 * 7  # cache static files for a week
@@ -23,7 +26,8 @@ def whatsapp_link(message: str) -> str:
     return f"https://wa.me/{content.BUSINESS['whatsapp']}?text={quote(message)}"
 
 
-STATIC_DIR = Path(__file__).parent / "static"
+ROOT = Path(__file__).parent
+STATIC_DIR = ROOT / "static"
 
 
 def asset(filename: str) -> str:
@@ -44,30 +48,16 @@ def client_logo(slug: str):
     return None
 
 
-def license_image(gas_id: str):
-    """URL of a gas type's license image in static/img/licenses/, or None if not added yet."""
-    for ext in ("jpg", "jpeg", "png", "webp"):
-        filename = f"img/licenses/{gas_id}.{ext}"
-        if (STATIC_DIR / filename).is_file():
-            return asset(filename)
-    return None
-
-
 def cylinder_data():
-    """Serial-number ranges for the Track License page, checked for overlaps."""
-    seen = []
-    data = []
-    for gas_id, name, ranges in content.CYLINDER_SERIALS:
-        for low, high in ranges:
-            if low > high:
-                raise ValueError(f"{name}: range {low}-{high} is back to front")
-            for other, o_low, o_high in seen:
-                if low <= o_high and o_low <= high:
-                    raise ValueError(f"{name} {low}-{high} overlaps {other} {o_low}-{o_high}")
-            seen.append((name, low, high))
-        image_id = content.LICENSE_SHARED.get(gas_id, gas_id)
-        data.append({"name": name, "ranges": ranges, "license": license_image(image_id)})
-    return data
+    """Track License data from data/cylinders.json, checked before it goes on the site."""
+    license_dir = STATIC_DIR / "img" / "licenses"
+    files = {p.name for p in license_dir.iterdir()} if license_dir.is_dir() else set()
+    data = cylinders.validate(cylinders.load(ROOT), files)
+    return [
+        {"name": g["name"], "ranges": g["ranges"], "serials": g["serials"],
+         "license": asset(f"img/licenses/{g['license']}") if g["license"] else None}
+        for g in data["gases"]
+    ]
 
 
 @app.template_filter("chem")
@@ -106,9 +96,21 @@ def track_license():
     return render_template("track_license.html", cylinders=cylinder_data())
 
 
+@app.route("/admin")
+def admin():
+    return render_template("admin.html", api_url=os.environ.get("ADMIN_API_URL", content.ADMIN_API_URL))
+
+
+@app.route("/cylinder-data.json")
+def cylinder_json():
+    """Public copy of the Track License data; the admin page uses it to see when an edit is live."""
+    data = cylinders.validate(cylinders.load(ROOT))
+    return Response(json.dumps(data, ensure_ascii=False), mimetype="application/json")
+
+
 @app.route("/robots.txt")
 def robots():
-    return Response("User-agent: *\nAllow: /\n", mimetype="text/plain")
+    return Response("User-agent: *\nAllow: /\nDisallow: /admin\n", mimetype="text/plain")
 
 
 @app.route("/healthz")

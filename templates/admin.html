@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | {{ biz.name }}</title>
+  <meta name="theme-color" content="#081C30">
+  <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+  <link rel="preload" href="{{ asset('fonts/archivo-variable.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+</head>
+<body class="admin-body" data-api="{{ api_url }}" data-licenses="/static/img/licenses/">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="{{ biz.name }}, home">
+        <img src="{{ asset('img/star-mark.png') }}" alt="" width="40" height="40">
+        <span class="brand-text"><strong>Star</strong><span>Industrial Gases</span></span>
+      </a>
+      <div class="admin-head-actions">
+        <a href="/track-license" target="_blank" rel="noopener">Open Track License</a>
+        <button class="btn btn-small btn-solid" id="sign-out" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="admin">
+    <div class="wrap">
+
+      <section id="login-view" class="admin-login" aria-labelledby="login-title">
+        <h1 id="login-title">Admin sign in</h1>
+        <p class="admin-sub">Sign in to edit the cylinder data shown on Track License.</p>
+        <form id="login-form" class="admin-form" novalidate>
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="btn btn-solid" type="submit" id="login-btn">Sign in</button>
+          <p class="admin-msg" id="login-msg" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="editor-view" class="admin-editor" aria-labelledby="editor-title" hidden>
+        <div class="admin-bar">
+          <div>
+            <h1 id="editor-title">Cylinder data</h1>
+            <p class="admin-sub">Edit gases, serial numbers and license images. Track License shows your changes about 2 minutes after you save.</p>
+          </div>
+          <div class="admin-bar-actions">
+            <button class="btn btn-light-outline" type="button" id="add-gas">Add gas type</button>
+            <button class="btn btn-accent" type="button" id="save-top">Save changes</button>
+          </div>
+        </div>
+        <p class="admin-msg admin-msg--save" id="save-msg" role="status" aria-live="polite"></p>
+
+        <div id="gas-list" class="gas-cards"></div>
+
+        <div class="admin-bottom">
+          <button class="btn btn-accent" type="button" id="save-bottom">Save changes</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <template id="tpl-gas">
+    <article class="gas-card">
+      <div class="gas-card-head">
+        <label class="field field--name">
+          <span>Gas name (shown on Track License)</span>
+          <input class="gas-name-input" type="text" maxlength="60" required>
+        </label>
+        <button class="link-danger delete-gas" type="button">Delete gas</button>
+      </div>
+      <div class="gas-card-grid">
+        <fieldset>
+          <legend>Serial number ranges</legend>
+          <p class="field-hint">From and to numbers are both included.</p>
+          <div class="range-rows"></div>
+          <button class="link-add add-range" type="button">Add range</button>
+        </fieldset>
+        <fieldset>
+          <legend>Single serial numbers</legend>
+          <textarea class="serials-input" rows="3" placeholder="e.g. 555, 1241"></textarea>
+          <p class="field-hint">Separate with commas or spaces. A single number counts for this gas even if it falls inside another gas's range.</p>
+        </fieldset>
+        <fieldset>
+          <legend>License image</legend>
+          <div class="license-preview"></div>
+          <label class="field">
+            <span>Image shown</span>
+            <select class="license-select"></select>
+          </label>
+          <label class="file-btn">
+            <input class="license-file" type="file" accept="image/jpeg,image/png,image/webp">
+            <span>Upload new image</span>
+          </label>
+          <p class="field-hint upload-msg" role="status" aria-live="polite"></p>
+        </fieldset>
+      </div>
+    </article>
+  </template>
+
+  <template id="tpl-range">
+    <div class="range-row">
+      <label><span class="sr-only">From</span><input class="range-from" type="number" inputmode="numeric" min="1" placeholder="From"></label>
+      <span aria-hidden="true">to</span>
+      <label><span class="sr-only">To</span><input class="range-to" type="number" inputmode="numeric" min="1" placeholder="To"></label>
+      <button class="range-remove" type="button" aria-label="Remove this range">Remove</button>
+    </div>
+  </template>
+
+  <script src="{{ asset('js/admin.js') }}" defer></script>
+</body>
+</html>

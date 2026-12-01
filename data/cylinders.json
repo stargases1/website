@@ -1,0 +1,54 @@
+{
+  "gases": [
+    {
+      "id": "oxygen",
+      "name": "Oxygen",
+      "ranges": [
+        [501, 620],
+        [1001, 1160],
+        [1231, 1780],
+        [1806, 1809]
+      ],
+      "serials": [],
+      "license": "oxygen.jpg"
+    },
+    {
+      "id": "argon",
+      "name": "Argon",
+      "ranges": [
+        [101, 294],
+        [2001, 2200]
+      ],
+      "serials": [],
+      "license": "argon.jpg"
+    },
+    {
+      "id": "carbon-dioxide",
+      "name": "Carbon dioxide (CO₂)",
+      "ranges": [
+        [1181, 1230]
+      ],
+      "serials": [],
+      "license": null
+    },
+    {
+      "id": "nitrogen",
+      "name": "Nitrogen",
+      "ranges": [
+        [1161, 1180],
+        [1781, 1805]
+      ],
+      "serials": [],
+      "license": "oxygen.jpg"
+    },
+    {
+      "id": "dissolved-acetylene",
+      "name": "Dissolved acetylene (DA)",
+      "ranges": [
+        [9001, 9050]
+      ],
+      "serials": [],
+      "license": null
+    }
+  ]
+}

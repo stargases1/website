@@ -31,6 +31,9 @@ def main() -> None:
         ("/", "index.html"),
         ("/track-license", "track-license/index.html"),
         ("/track-license", "track-license.html"),
+        ("/admin", "admin/index.html"),
+        ("/admin", "admin.html"),
+        ("/cylinder-data.json", "cylinder-data.json"),
         ("/robots.txt", "robots.txt"),
     ]
     for route, filename in pages:

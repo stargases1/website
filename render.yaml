@@ -1,4 +1,5 @@
 services:
+  # The public website (static, free, never sleeps)
   - type: web
     name: star-industrial-gases
     runtime: static
@@ -8,3 +9,33 @@ services:
       - path: /static/*
         name: Cache-Control
         value: public, max-age=604800
+
+  # The admin service used by https://starindustrialgases.in/admin
+  - type: web
+    name: star-industrial-gases-admin
+    runtime: python
+    plan: free
+    buildCommand: pip install -r admin/requirements.txt
+    startCommand: gunicorn admin.server:app
+    healthCheckPath: /healthz
+    buildFilter:
+      paths:
+        - admin/**
+        - cylinders.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_REPO
+        value: stargases1/website
+      - key: GITHUB_BRANCH
+        value: main
+      - key: ALLOWED_ORIGINS
+        value: https://starindustrialgases.in,https://www.starindustrialgases.in

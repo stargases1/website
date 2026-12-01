@@ -6,6 +6,10 @@
   var cylinders = JSON.parse(document.getElementById('cylinder-data').textContent);
 
   function findGas(serial) {
+    // Single serial numbers win over ranges (they can mark exceptions inside a range).
+    for (var k = 0; k < cylinders.length; k++) {
+      if ((cylinders[k].serials || []).indexOf(serial) !== -1) return cylinders[k];
+    }
     for (var i = 0; i < cylinders.length; i++) {
       var ranges = cylinders[i].ranges;
       for (var j = 0; j < ranges.length; j++) {
