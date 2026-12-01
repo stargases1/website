@@ -12,6 +12,8 @@ Settings (Render > Environment):
   GITHUB_TOKEN                    fine-grained token with Contents read/write on the repo
   GITHUB_REPO                     e.g. stargases1/website     (default)
   GITHUB_BRANCH                   e.g. main                   (default)
+  RESEND_API_KEY                  key from resend.com, used to email the login details ("Forgot password")
+  RECOVERY_EMAIL                  where those details go (default: stargases2025@gmail.com)
   ALLOWED_ORIGINS                 comma-separated sites allowed to call this service
                                   (default: https://starindustrialgases.in, https://www.starindustrialgases.in)
 Without GITHUB_TOKEN, or with ADMIN_STORAGE=local, it saves to the local folder instead (testing only).
@@ -50,6 +52,12 @@ ALLOWED_ORIGINS = {
     if o.strip()
 }
 TOKEN_HOURS = 8
+RECOVERY_EMAIL = os.environ.get("RECOVERY_EMAIL", "stargases2025@gmail.com")
+RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
+RESEND_API_URL = os.environ.get("RESEND_API_URL", "https://api.resend.com/emails")
+MAIL_FROM = os.environ.get("MAIL_FROM", "Star Industrial Gases <onboarding@resend.dev>")
+RECOVERY_GAP = 10 * 60  # at most one reminder email every 10 minutes
+_last_recovery = [0.0]
 signer = URLSafeTimedSerializer(SECRET_KEY or "not-configured", salt="star-admin")
 
 # ---------------------------------------------------------------- storage
@@ -218,6 +226,41 @@ def login():
         return error("Wrong username or password.", 401)
     _failures.pop(ip, None)
     return {"token": signer.dumps({"user": USERNAME}), "hours": TOKEN_HOURS}
+
+
+@app.post("/api/forgot")
+def forgot():
+    """Email the admin username and password to the fixed recovery address."""
+    if not configured():
+        return error("The admin login hasn't been set up on the server yet.", 503)
+    if not RESEND_API_KEY:
+        return error(f"Password reminders aren't set up yet. Contact {RECOVERY_EMAIL}.", 503)
+    now = time.time()
+    if now - _last_recovery[0] < RECOVERY_GAP:
+        return error(f"A reminder was sent a few minutes ago. Check {RECOVERY_EMAIL} (and its spam folder), "
+                     "or try again in 10 minutes.", 429)
+    asked_at = time.strftime("%d %b %Y, %I:%M %p", time.gmtime(now + 5.5 * 3600)) + " IST"
+    text = (
+        "Here are the login details for the Star Industrial Gases admin page\n"
+        "https://starindustrialgases.in/admin\n\n"
+        f"Username: {USERNAME}\n"
+        f"Password: {PASSWORD}\n\n"
+        "Both are case-sensitive.\n\n"
+        f"Someone asked for this reminder on the admin sign-in page on {asked_at}. "
+        "If it wasn't you, change the password: Render > star-industrial-gases-admin > Environment > ADMIN_PASSWORD.\n"
+    )
+    r = requests.post(
+        RESEND_API_URL,
+        headers={"Authorization": f"Bearer {RESEND_API_KEY}", "Content-Type": "application/json"},
+        json={"from": MAIL_FROM, "to": [RECOVERY_EMAIL],
+              "subject": "Star Industrial Gases admin login details", "text": text},
+        timeout=20,
+    )
+    if r.status_code >= 300:
+        app.logger.error("Resend error %s: %s", r.status_code, r.text[:300])
+        return error(f"Couldn't send the email right now. Try again later or contact {RECOVERY_EMAIL}.", 502)
+    _last_recovery[0] = now
+    return {"sent_to": RECOVERY_EMAIL}
 
 
 @app.get("/api/cylinders")

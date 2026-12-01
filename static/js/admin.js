@@ -81,6 +81,18 @@
       .then(function () { clearTimeout(slow); loginBtn.disabled = false; });
   });
 
+  $('forgot-btn').addEventListener('click', function () {
+    if (!API) { setMsg(loginMsg, "The admin service address isn't set up yet.", 'error'); return; }
+    var btn = $('forgot-btn');
+    btn.disabled = true;
+    setMsg(loginMsg, 'Sending the login details…', 'busy');
+    var slow = slowNotice(loginMsg);
+    api('/api/forgot', { method: 'POST', json: {} })
+      .then(function (body) { setMsg(loginMsg, 'Sent. The username and password are on their way to ' + body.sent_to + '. Check the spam folder if you don\'t see it.', 'ok'); })
+      .catch(function (err) { setMsg(loginMsg, err.message, 'error'); })
+      .then(function () { clearTimeout(slow); btn.disabled = false; });
+  });
+
   function signOut(message) {
     setToken(null);
     dirty = false;

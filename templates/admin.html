@@ -29,7 +29,7 @@
 
       <section id="login-view" class="admin-login" aria-labelledby="login-title">
         <h1 id="login-title">Admin sign in</h1>
-        <p class="admin-sub">Sign in to edit the cylinder data shown on Track License.</p>
+        <p class="admin-sub">Sign in to edit the cylinder data shown on Track License. Username and password are case-sensitive.</p>
         <form id="login-form" class="admin-form" novalidate>
           <label for="username">Username</label>
           <input id="username" name="username" type="text" autocomplete="username" required>
@@ -38,6 +38,10 @@
           <button class="btn btn-solid" type="submit" id="login-btn">Sign in</button>
           <p class="admin-msg" id="login-msg" role="status" aria-live="polite"></p>
         </form>
+        <div class="admin-forgot">
+          <button class="link-add" type="button" id="forgot-btn">Forgot username or password?</button>
+          <p class="field-hint">We'll email the login details to the Star Industrial Gases address.</p>
+        </div>
       </section>
 
       <section id="editor-view" class="admin-editor" aria-labelledby="editor-title" hidden>

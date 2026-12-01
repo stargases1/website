@@ -474,3 +474,5 @@ h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: var(--navy);
   .link-danger { align-self: flex-start; }
   .admin-bar-actions, .admin-bar-actions .btn, .admin-bottom .btn { width: 100%; }
 }
+.admin-forgot { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.admin-forgot .link-add { margin-top: 0; padding-left: 0; }

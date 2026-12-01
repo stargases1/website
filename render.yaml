@@ -33,6 +33,10 @@ services:
         generateValue: true
       - key: GITHUB_TOKEN
         sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RECOVERY_EMAIL
+        value: stargases2025@gmail.com
       - key: GITHUB_REPO
         value: stargases1/website
       - key: GITHUB_BRANCH

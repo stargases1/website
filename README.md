@@ -91,10 +91,15 @@ Rules for the data (checked before anything is saved):
    - Name: `star-industrial-gases-admin` · Language: Python 3 · Branch: `main` · Instance: Free
    - Build command: `pip install -r admin/requirements.txt`
    - Start command: `gunicorn admin.server:app`
-   - Environment variables: `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `SECRET_KEY` (long random text),
-     `GITHUB_TOKEN` (from step 1)
+   - Environment variables: `ADMIN_USERNAME`, `ADMIN_PASSWORD` (both case-sensitive),
+     `SECRET_KEY` (long random text), `GITHUB_TOKEN` (from step 1),
+     `RESEND_API_KEY` (step 4), `RECOVERY_EMAIL` = `stargases2025@gmail.com`
    - Advanced: Health check path `/healthz`; Build filters → included paths `admin/**` and `cylinders.py`
-3. If Render gives the service a different address than
+4. **Forgot-password email** — sign up at resend.com with stargases2025@gmail.com, create an
+   API key, and put it in `RESEND_API_KEY`. "Forgot username or password?" on the sign-in page
+   then emails the login to that address (at most once every 10 minutes).
+   (Free Render services can't send email over SMTP, so this goes through Resend's web API.)
+5. If Render gives the service a different address than
    `https://star-industrial-gases-admin.onrender.com`, put the real one in `ADMIN_API_URL` in `content.py`.
 
 On the free plan the admin service sleeps when idle, so the first sign-in after a while can take
