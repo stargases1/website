@@ -208,11 +208,12 @@ h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: var(--navy);
   background: linear-gradient(90deg, rgba(8, 28, 48, .94) 0%, rgba(8, 28, 48, .84) 40%, rgba(8, 28, 48, .3) 66%, rgba(8, 28, 48, 0) 85%);
 }
 @media (max-width: 760px) {
-  .hero--photo { display: flex; flex-direction: column; background-image: none; }
-  .hero--photo .hero-inner { padding-bottom: 28px; }
-  .hero--photo .hero-photo { position: relative; inset: auto; z-index: 0; order: 2; height: 380px; }
-  .hero--photo .hero-photo img { object-position: 50% 60%; }
-  .hero--photo .hero-photo::after { background: linear-gradient(180deg, var(--navy) 0%, rgba(8, 28, 48, 0) 30%); }
+  /* Phones: the portrait photo is the backdrop behind the text */
+  .hero--photo .hero-inner { min-height: calc(100svh - 68px); justify-content: flex-start; }
+  .hero--photo .hero-photo img { object-position: 72% 50%; }
+  .hero--photo .hero-photo::after {
+    background: linear-gradient(180deg, rgba(8, 28, 48, .9) 0%, rgba(8, 28, 48, .74) 45%, rgba(8, 28, 48, .6) 100%);
+  }
 }
 
 /* ---------- Sections ---------- */
