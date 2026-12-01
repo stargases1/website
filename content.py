@@ -24,6 +24,13 @@ BUSINESS = {
     "service_area": "Kota city and nearby industrial areas",          # CONFIRM
 }
 
+# Note shown below the gas list.
+GASES_NOTE = {
+    "title": "Purity to suit your work",
+    "text": "We supply each gas at the purity your application needs. Tell us the grade or specification when you order, and we'll match it.",
+    "link_text": "Ask about purity on WhatsApp",
+}
+
 # Each gas: "specs" is a list of (label, [values]).
 PRODUCTS = [
     {

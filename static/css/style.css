@@ -259,6 +259,18 @@ h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: var(--navy);
   }
 }
 
+/* Purity note below the gas list */
+.gases-note {
+  margin-top: 40px; max-width: 760px;
+  padding: 24px 28px; background: var(--white);
+  border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: var(--radius);
+}
+.gases-note h3 { font-size: 1.2rem; }
+.gases-note p { margin-top: 6px; color: var(--muted); }
+.gases-note a { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--orange-text); text-underline-offset: 4px; }
+.gases-note a:hover { color: var(--navy); }
+@media (max-width: 600px) { .gases-note { padding: 20px; } }
+
 /* ---------- Industries ---------- */
 .industry-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 28px; }
 .industry-list li { padding-left: 16px; border-left: 3px solid var(--orange); }

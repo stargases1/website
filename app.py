@@ -95,6 +95,7 @@ def home():
     return render_template(
         "index.html",
         products=content.PRODUCTS,
+        gases_note=content.GASES_NOTE,
         industries=content.INDUSTRIES,
         clients=content.CLIENTS,
     )

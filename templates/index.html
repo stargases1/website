@@ -64,6 +64,12 @@
           </article>
           {% endfor %}
         </div>
+
+        <aside class="gases-note" aria-label="Note on purity">
+          <h3>{{ gases_note.title }}</h3>
+          <p>{{ gases_note.text }}</p>
+          <a href="{{ whatsapp_link('Hi Star Industrial Gases, I need a specific purity. Gas: ___ Purity/grade: ___') }}" target="_blank" rel="noopener">{{ gases_note.link_text }}</a>
+        </aside>
       </div>
     </section>
 
