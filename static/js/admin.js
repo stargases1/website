@@ -57,7 +57,7 @@
         clearTimeout(timer);
         throw new Error(err.name === 'AbortError'
           ? "The admin service didn't answer. Check your connection and try again."
-          : "Couldn't reach the admin service. Check your connection and try again.");
+          : "Couldn't reach the admin service. It may still be starting, or not set up on Render yet. Try again in a minute.");
       });
   }
 
