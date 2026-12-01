@@ -352,6 +352,20 @@ h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: var(--navy);
 .page-head h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); }
 .page-head .lede { margin-top: 14px; }
 
+/* Track License header with the tank photo behind it */
+.page-head--photo::before { display: none; }
+.page-head--photo { min-height: 340px; display: flex; align-items: center; }
+.page-head--photo .wrap { width: 100%; }
+.page-head--photo .hero-photo img { object-position: 70% 0%; }
+@media (max-width: 760px) {
+  .page-head--photo { min-height: 320px; }
+  .page-head--photo .wrap { padding-right: var(--gutter); }
+  .page-head--photo .hero-photo img { object-position: 72% 56%; }
+  .page-head--photo .hero-photo::after {
+    background: linear-gradient(180deg, rgba(8, 28, 48, .88) 0%, rgba(8, 28, 48, .7) 100%);
+  }
+}
+
 .track-form, .track-result, .track noscript p { max-width: 680px; }
 .track-form label { display: block; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
 .track-row { display: flex; gap: 12px; }

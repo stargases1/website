@@ -1,0 +1,6 @@
+{% if has_asset('img/hero-desktop.jpg') %}
+<picture class="hero-photo">
+  {% if has_asset('img/hero-mobile.jpg') %}<source media="(max-width: 760px)" srcset="{{ asset('img/hero-mobile.jpg') }}">{% endif %}
+  <img src="{{ asset('img/hero-desktop.jpg') }}" alt="Star Industrial Gases storage tank at our Kota filling station" fetchpriority="high">
+</picture>
+{% endif %}

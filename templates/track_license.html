@@ -4,7 +4,8 @@
 {% block description %}Check a {{ biz.name }} cylinder by its serial number to see its gas type and license.{% endblock %}
 
 {% block content %}
-    <section class="page-head" aria-labelledby="track-title">
+    <section class="page-head{% if has_asset('img/hero-desktop.jpg') %} page-head--photo{% endif %}" aria-labelledby="track-title">
+      {% include "_hero_photo.html" %}
       <div class="wrap">
         <h1 id="track-title">Track License</h1>
         <p class="lede">Enter the serial number on your cylinder to see its gas type and license.</p>
