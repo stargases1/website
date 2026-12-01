@@ -189,7 +189,7 @@ h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: var(--navy);
   .hero {
     background-image:
       linear-gradient(180deg, rgba(8, 28, 48, .9) 0%, rgba(8, 28, 48, .82) 100%),
-      var(--hero-img, none);
+      var(--hero-img-m, var(--hero-img, none));
     background-position: center;
   }
   .hero-inner { min-height: 0; }
@@ -197,6 +197,22 @@ h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: var(--navy);
   .hero::before { width: 900px; height: 900px; right: -850px; top: calc(50% - 450px); border-width: 28px; }
   .hero::after { width: 1000px; height: 1000px; right: -930px; top: calc(50% - 500px); border-width: 16px; }
   .hero-copy { max-width: calc(100% - 64px); }
+}
+
+/* Hero with our own photo: desktop fills the hero; on phones the photo sits below the text */
+.hero--photo::before, .hero--photo::after { display: none; }
+.hero-photo { position: absolute; inset: 0; z-index: -1; display: block; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 18%; }
+.hero-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(8, 28, 48, .94) 0%, rgba(8, 28, 48, .84) 40%, rgba(8, 28, 48, .3) 66%, rgba(8, 28, 48, 0) 85%);
+}
+@media (max-width: 760px) {
+  .hero--photo { display: flex; flex-direction: column; background-image: none; }
+  .hero--photo .hero-inner { padding-bottom: 28px; }
+  .hero--photo .hero-photo { position: relative; inset: auto; z-index: 0; order: 2; height: 380px; }
+  .hero--photo .hero-photo img { object-position: 50% 60%; }
+  .hero--photo .hero-photo::after { background: linear-gradient(180deg, var(--navy) 0%, rgba(8, 28, 48, 0) 30%); }
 }
 
 /* ---------- Sections ---------- */
